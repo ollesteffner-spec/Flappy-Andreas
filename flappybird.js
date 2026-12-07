@@ -96,6 +96,7 @@ function update() {
     bird.y = Math.max(bird.y + velocityY, 0);
 } else {
     velocityY = 0;
+    pipeArray = [];
 }
     context.drawImage(birdImg, bird.x-15, bird.y-10, bird.width*2, bird.height*2);
 
