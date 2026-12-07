@@ -21,6 +21,7 @@ let bird = {
 
 //pipes
 let pipeArray = [];
+let pipesCreated = 0;
 let pipeWidth = 64; //width/height ratio = 384/3072 = 1/8
 let pipeHeight = 512;
 let pipeX = boardWidth;
@@ -192,9 +193,11 @@ context.font = "24px sans-serif";
 }
 
 function placePipes() {
-    if (gameOver || score >= 5) {
+    if (gameOver || pipesCreated >= 7) {
         return;
     }
+    
+    pipesCreated++;
     
     //(0-1) * pipeHeight/2.
     // 0 -> -128 (pipeHeight/4)
@@ -285,6 +288,7 @@ function moveBird() {
     if (score >= 7 && Date.now() - endTime < 5000) return;
         bird.y = birdY;
         pipeArray = [];
+        pipesCreated = 0;
         score = 0;
         gameOver = false;
         endTime = 0;
