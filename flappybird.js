@@ -192,7 +192,7 @@ context.font = "24px sans-serif";
 }
 
 function placePipes() {
-    if (gameOver || score >= 7) {
+    if (gameOver || score >= 5) {
         return;
     }
     
