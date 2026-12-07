@@ -87,9 +87,15 @@ function update() {
     context.clearRect(0, 0, board.width, board.height);
 
     //bird
-    velocityY += gravity;
+    //velocityY += gravity;
     // bird.y += velocityY;
-    bird.y = Math.max(bird.y + velocityY, 0); //apply gravity to current bird.y, limit the bird.y to top of the canvas
+    //bird.y = Math.max(bird.y + velocityY, 0); //apply gravity to current bird.y, limit the bird.y to top of the canvas
+    if (score < 7) {
+    velocityY += gravity;
+    bird.y = Math.max(bird.y + velocityY, 0);
+} else {
+    velocityY = 0;
+}
     context.drawImage(birdImg, bird.x-15, bird.y-10, bird.width*2, bird.height*2);
 
     if (bird.y > board.height) {
@@ -107,8 +113,9 @@ function update() {
             pipe.passed = true;
         }
 
-        if (detectCollision(bird, pipe)) {
-            gameOver = true;
+        //if (detectCollision(bird, pipe)) {
+        if (score < 7 && detectCollision(bird, pipe)) {
+        gameOver = true;
         }
     }
 
@@ -121,7 +128,7 @@ function update() {
     }
     
         //confetti
-    if (score>=60){
+    if (score>=7){
         if (confettiX<=-confettiWidth){confettiX = 0;} 
         else if (temp<0){confettiX = confettiX-confettiFrameWidth;}
         temp=-temp;
@@ -130,25 +137,39 @@ function update() {
     
     //score
     context.fillStyle = "blue";
-    context.font="30px sans-serif";
-    let scoreText = `${score} år`;
-    context.fillText(scoreText, 5, 40);
+    //context.font="30px sans-serif";
+    context.font="24px sans-serif";
+    //let scoreText = `${score} år`;
+    //context.fillText(scoreText, 5, 40);
+    let stationer = [
+        "Infart",
+        "Ris och Grenar",
+        "Metall",
+        "Trä",
+        "Brännbart",
+        "Elektronik",
+        "Farligt avfall",
+        "Utfart"
+    ];
+    let station = stationer[Math.min(Math.floor(score), stationer.length - 1)];
+    context.fillText(station, 5, 40);
 
-    if (gameOver && (score<60)) { 
+    
+    if (gameOver && (score<7)) { 
         context.fillText("GAME OVER!", 5, 80);
-        context.fillText("Pappa är", 5, 120);
-        context.fillText("STÖRST", 5, 160);
+        context.fillText("Andreas blev", 5, 120);
+        context.fillText("kvar här!", 5, 160);
     }
-    if (score>59) {
+    if (score>=7) {
         context.fillText("GRATTIS!!", 5, 80);
-        context.fillText("Nu är du", 5, 120);
-        context.fillText("STOR", 5, 160);
+        context.fillText("Andreas är", 5, 120);
+        context.fillText("UTE!", 5, 160);
     }
 
 }
 
 function placePipes() {
-    if (gameOver) {
+    if (gameOver || score >= 7) {
         return;
     }
     
@@ -236,7 +257,7 @@ function moveBird() {
     velocityY = -6;
 
     //reset game
-    if (gameOver) {
+    if (gameOver || score >= 7) {
         bird.y = birdY;
         pipeArray = [];
         score = 0;
