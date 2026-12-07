@@ -50,6 +50,7 @@ let gravity = 0.4;
 let gameOver = false;
 let score = 0;
 let endTime = 0;
+let firstPipeReached = false;
 
 window.onload = function() {
     board = document.getElementById("board");
@@ -119,6 +120,9 @@ function update() {
     for (let i = 0; i < pipeArray.length; i++) {
         let pipe = pipeArray[i];
         pipe.x += velocityX;
+        if (pipe.x <= bird.x + bird.width) {
+        firstPipeReached = true;
+        }
         context.drawImage(pipe.img, pipe.x, pipe.y, pipe.width, pipe.height);
 
         if (!pipe.passed && bird.x > pipe.x + pipe.width) {
@@ -198,7 +202,7 @@ context.fillStyle = "blue";
 context.font = "24px sans-serif";
 
     
-if (gameOver && score < 7) {
+if (gameOver && firstPipeReached && score < 7) {
     if (gameOverImg.complete && gameOverImg.naturalWidth > 0) {
         context.drawImage(gameOverImg, 20, 450, 320, 200);
     }
@@ -320,6 +324,7 @@ function moveBird() {
         score = 0;
         gameOver = false;
         endTime = 0;
+        firstPipeReached = false;
     }
 }
 
