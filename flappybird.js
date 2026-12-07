@@ -200,7 +200,7 @@ context.font = "24px sans-serif";
     
 if (gameOver && score < 7) {
     if (gameOverImg.complete && gameOverImg.naturalWidth > 0) {
-        context.drawImage(gameOverImg, 20, 300, 320, 200);
+        context.drawImage(gameOverImg, 20, 450, 320, 200);
     }
 }
 if (score >= 7) {
@@ -212,7 +212,7 @@ if (score >= 7) {
     let hojd = 200 * puls;
  
     let x = 180 - bredd / 2;
-    let y = 400 - hojd / 2;
+    let y = 550 - hojd / 2;
  
     context.drawImage(grattisImg, x, y, bredd, hojd);
     }
