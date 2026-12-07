@@ -11,6 +11,8 @@ let birdHeight = 24;
 let birdX = boardWidth/8;
 let birdY = boardHeight/2;
 let birdImg;
+let grattisImg;
+let gameOverImg;
 
 let bird = {
     x : birdX,
@@ -61,6 +63,13 @@ window.onload = function() {
     //load images
     birdImg = new Image();
     birdImg.src = "./flappybird.png";
+    
+    grattisImg = new Image();
+    grattisImg.src = "./Grattis.png";
+    
+    gameOverImg = new Image();
+    gameOverImg.src = "./Game Over.png";
+    
     birdImg.onload = function() {
         context.drawImage(birdImg, bird.x, bird.y, bird.width*1.5, bird.height*1.5);
     }
@@ -179,16 +188,16 @@ context.fillStyle = "blue";
 context.font = "24px sans-serif";
 
     
-    if (gameOver && (score<7)) { 
-        context.fillText("GAME OVER!", 5, 80);
-        context.fillText("Andreas blev", 5, 120);
-        context.fillText("kvar här!", 5, 160);
+if (gameOver && score < 7) {
+    if (gameOverImg.complete && gameOverImg.naturalWidth > 0) {
+        context.drawImage(gameOverImg, 20, 250, 320, 200);
     }
-    if (score>=7) {
-        context.fillText("GRATTIS!!", 5, 80);
-        context.fillText("Andreas är", 5, 120);
-        context.fillText("UTE!", 5, 160);
+}
+if (score >= 7) {
+    if (grattisImg.complete && grattisImg.naturalWidth > 0) {
+        context.drawImage(grattisImg, 20, 250, 320, 200);
     }
+}
 
 }
 
