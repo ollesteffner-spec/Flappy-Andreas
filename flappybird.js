@@ -173,15 +173,25 @@ let station = stationer[Math.min(Math.floor(score), stationer.length - 1)];
 // Rita stationsskylten
 context.fillStyle = "#17365D";
 context.beginPath();
-context.roundRect(35, 10, 290, 45, 10);
+context.roundRect(35, 10, 290, 65, 10);
 context.fill();
-
+context.strokeStyle = "white";
+context.lineWidth = 3;
+context.stroke();
+    
 // Skriv stationsnamnet
 context.fillStyle = "white";
 context.font = "bold 22px sans-serif";
 context.textAlign = "center";
 context.fillText(station, 180, 40);
-
+// Visa framsteg mot utfarten
+for (let i = 0; i < 7; i++) {
+    context.beginPath();
+    context.arc(126 + i * 18, 61, 5, 0, 2 * Math.PI);
+    context.fillStyle = i < Math.floor(score) ? "orange" : "white";
+    context.fill();
+}
+    
 // Återställ textinställningarna
 context.textAlign = "left";
 context.fillStyle = "blue";
@@ -190,12 +200,21 @@ context.font = "24px sans-serif";
     
 if (gameOver && score < 7) {
     if (gameOverImg.complete && gameOverImg.naturalWidth > 0) {
-        context.drawImage(gameOverImg, 20, 250, 320, 200);
+        context.drawImage(gameOverImg, 20, 300, 320, 200);
     }
 }
 if (score >= 7) {
     if (grattisImg.complete && grattisImg.naturalWidth > 0) {
-        context.drawImage(grattisImg, 20, 250, 320, 200);
+    // Pulserande GRATTIS-skylt
+    let puls = 1 + 0.05 * Math.sin(Date.now() / 250);
+ 
+    let bredd = 320 * puls;
+    let hojd = 200 * puls;
+ 
+    let x = 180 - bredd / 2;
+    let y = 400 - hojd / 2;
+ 
+    context.drawImage(grattisImg, x, y, bredd, hojd);
     }
 }
 
