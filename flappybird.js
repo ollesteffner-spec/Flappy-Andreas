@@ -46,6 +46,7 @@ let gravity = 0.4;
 
 let gameOver = false;
 let score = 0;
+let endTime = 0;
 
 window.onload = function() {
     board = document.getElementById("board");
@@ -100,6 +101,7 @@ function update() {
 
     if (bird.y > board.height) {
         gameOver = true;
+        endTime = Date.now();
     }
 
     //pipes
@@ -110,12 +112,16 @@ function update() {
 
         if (!pipe.passed && bird.x > pipe.x + pipe.width) {
             score += 0.5; //0.5 because there are 2 pipes! so 0.5*2 = 1, 1 for each set of pipes
+            if (score >= 7 && endTime === 0) {
+            endTime = Date.now();
+        }
             pipe.passed = true;
         }
 
         //if (detectCollision(bird, pipe)) {
         if (score < 7 && detectCollision(bird, pipe)) {
         gameOver = true;
+        endTime = Date.now();
         }
     }
 
@@ -151,8 +157,24 @@ function update() {
         "Farligt avfall",
         "Utfart"
     ];
-    let station = stationer[Math.min(Math.floor(score), stationer.length - 1)];
-    context.fillText(station, 5, 40);
+let station = stationer[Math.min(Math.floor(score), stationer.length - 1)];
+
+// Rita stationsskylten
+context.fillStyle = "#17365D";
+context.beginPath();
+context.roundRect(35, 10, 290, 45, 10);
+context.fill();
+
+// Skriv stationsnamnet
+context.fillStyle = "white";
+context.font = "bold 22px sans-serif";
+context.textAlign = "center";
+context.fillText(station, 180, 40);
+
+// Återställ textinställningarna
+context.textAlign = "left";
+context.fillStyle = "blue";
+context.font = "24px sans-serif";
 
     
     if (gameOver && (score<7)) { 
@@ -258,10 +280,13 @@ function moveBird() {
 
     //reset game
     if (gameOver || score >= 7) {
+    if (gameOver && Date.now() - endTime < 2000) return; 
+    if (score >= 7 && Date.now() - endTime < 5000) return;
         bird.y = birdY;
         pipeArray = [];
         score = 0;
         gameOver = false;
+        endTime = 0;
     }
 }
 
