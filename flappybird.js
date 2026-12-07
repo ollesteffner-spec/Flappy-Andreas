@@ -6,8 +6,8 @@ let boardHeight = 640;
 let context;
 
 //bird
-let birdWidth = 34; //width/height ratio = 408/228 = 17/12
-let birdHeight = 24;
+let birdWidth = 37.4; //width/height ratio = 408/228 = 17/12
+let birdHeight = 26.4;
 let birdX = boardWidth/8;
 let birdY = boardHeight/2;
 let birdImg;
@@ -109,7 +109,7 @@ function update() {
     velocityY = 0;
     pipeArray = [];
 }
-    context.drawImage(birdImg, bird.x-15, bird.y-10, bird.width*2, bird.height*2);
+    context.drawImage(birdImg, bird.x-16.5, bird.y-11, bird.width*2, bird.height*2);
 
     if (bird.y > board.height) {
         gameOver = true;
@@ -234,7 +234,7 @@ function placePipes() {
     //(0-1) * pipeHeight/2.
     // 0 -> -128 (pipeHeight/4)
     // 1 -> -128 - 256 (pipeHeight/4 - pipeHeight/2) = -3/4 pipeHeight
-    if(score<=57){
+    if(score<=4){
         let randomPipeY;
         let openingSpace;
         let rand =Math.random();
