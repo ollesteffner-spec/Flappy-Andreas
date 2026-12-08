@@ -163,10 +163,10 @@ function update() {
     //let scoreText = `${score} år`;
     //context.fillText(scoreText, 5, 40);
     let stationer = [
-        "Infart",
+        "Stoppade möbler",
         "Ris och Grenar",
         "Metall",
-        "Trä",
+        "Tryckimpregnerat trä",
         "Brännbart",
         "Elektronik",
         "Farligt avfall",
