@@ -6,8 +6,8 @@ let boardHeight = 640;
 let context;
 
 //bird
-let birdWidth = 42.5; //width/height ratio = 408/228 = 17/12
-let birdHeight = 30;
+let birdWidth = 51; //width/height ratio = 408/228 = 17/12
+let birdHeight = 36;
 let birdX = boardWidth/8;
 let birdY = boardHeight/2;
 let birdImg;
